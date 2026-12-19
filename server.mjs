@@ -10,6 +10,8 @@ import {openDatabase} from './core/database.mjs'
 const root=dirname(fileURLToPath(import.meta.url)), argv=process.argv.slice(2)
 const requested=Number(argv.includes('--port')?argv[argv.indexOf('--port')+1]:process.env.PORT||9036)
 if(!Number.isInteger(requested)||requested<1024||requested>65535) throw Error('请选择 1024 到 65535 之间的端口。')
+// Match the Windows launcher's dedicated fallback ports. Never scan neighbouring ports.
+const fallbackPorts=requested===9036?[10036,10136,10236]:[]
 const ephemeral=argv.includes('--memory')
 const seed=JSON.parse(readFileSync(join(root,'data','cafe34.json'),'utf8'))
 const assets=new Map(['/index.html','/site.css','/app.mjs','/theme.mjs','/logs.mjs','/staff.mjs','/scheduler.mjs','/voice.mjs','/ui.mjs','/pcm.mjs','/mark.svg','/illustration.svg','/guide.html'].map(x=>[x,join(root,'web',x)]))
@@ -77,7 +79,11 @@ const server=createServer(async(req,res)=>{
         return send(200,info)
       }
       if(assets.has(path)) {
-        const fn=assets.get(path), buf=readFileSync(fn)
+        const fn=assets.get(path)
+        // Keep the offline handout usable and point the served guide to this instance.
+        const buf=path==='/guide.html'
+          ? readFileSync(fn,'utf8').replaceAll('http://127.0.0.1:9036/', 'http://'+host+'/')
+          : readFileSync(fn)
         res.writeHead(200,{'Content-Type':mime[extname(fn)]+'; charset=utf-8'})
         return res.end(buf)
       }
@@ -109,9 +115,9 @@ const server=createServer(async(req,res)=>{
   }
 })
 server.on('error',e=>{
-  if (e.code==='EADDRINUSE' && !argv.includes('--port')&&port<requested+30&&port<65535) {
+  if (e.code==='EADDRINUSE' && fallbackPorts.length) {
     console.log('端口 '+port+' 已使用，保留原有服务。')
-    port++;server.listen(port,'127.0.0.1');return
+    port=fallbackPorts.shift();server.listen(port,'127.0.0.1');return
   }
   console.error('无法启用端口 '+port+'，请用 node server.mjs --port 其他空闲端口 重试。');process.exitCode=1
 })

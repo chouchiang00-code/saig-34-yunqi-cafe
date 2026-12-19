@@ -121,7 +121,7 @@ try{
   await p2.click('#trial')
   assert.equal(await p2.locator('#trial-total').innerText(),'¥22.00')
   const guide=await fetch(base+'/guide.html')
-  assert(guide.ok);const text=await guide.text();assert(text.includes('真人口令与系统读屏仍待现场复核')&&text.includes('麦克风语控')&&text.includes('9036')&&text.includes('整句说话'))
+  assert(guide.ok);const text=await guide.text();assert(text.includes('真人口令与系统读屏仍待现场复核')&&text.includes('麦克风语控')&&text.includes(base+'/#staff')&&text.includes('整句说话'))
   passed('历史示例与在线一页说明均可复核',{amount:'22.00',guideStatus:guide.status})
   const forged=await fetch(base+'/api/command',{method:'POST',headers:{'Content-Type':'application/json','Origin':'http://localhost:9999'},body:JSON.stringify({type:'reset',confirm:true,version:done.version})})
   assert.equal(forged.status,403)
