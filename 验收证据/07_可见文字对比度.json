@@ -1,0 +1,468 @@
+{
+  "date": "2026-12-19T02:29:50.792Z",
+  "scope": "浏览器样式计算的可见文本及其纯色背景。抽查不覆盖图形、页面控件内部文字、系统焦点指示和运行中全部状态。",
+  "results": [
+    {
+      "theme": "light",
+      "name": "周班表",
+      "visibleTextNodes": 146,
+      "lowest": {
+        "name": "19 日",
+        "fg": [
+          81,
+          103,
+          95
+        ],
+        "bg": [
+          213,
+          237,
+          223
+        ],
+        "contrast": 4.92,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "light",
+      "name": "可用时段弹窗",
+      "visibleTextNodes": 9,
+      "lowest": {
+        "name": "可添加多段时间。整班须落在同一段内，保存后将核对全员班表。",
+        "fg": [
+          81,
+          103,
+          95
+        ],
+        "bg": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 6.08,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "light",
+      "name": "时段错误提示",
+      "visibleTextNodes": 10,
+      "lowest": {
+        "name": "可添加多段时间。整班须落在同一段内，保存后将核对全员班表。",
+        "fg": [
+          81,
+          103,
+          95
+        ],
+        "bg": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 6.08,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "light",
+      "name": "待补岗",
+      "visibleTextNodes": 154,
+      "lowest": {
+        "name": "19 日",
+        "fg": [
+          81,
+          103,
+          95
+        ],
+        "bg": [
+          213,
+          237,
+          223
+        ],
+        "contrast": 4.92,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "light",
+      "name": "操作日志",
+      "visibleTextNodes": 16,
+      "lowest": {
+        "name": "按北京时间倒序显示。复位演示数据会保留日志。",
+        "fg": [
+          81,
+          103,
+          95
+        ],
+        "bg": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 6.08,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "light",
+      "name": "全员核验",
+      "visibleTextNodes": 317,
+      "lowest": {
+        "name": "周班表",
+        "fg": [
+          81,
+          103,
+          95
+        ],
+        "bg": [
+          240,
+          243,
+          238
+        ],
+        "contrast": 5.43,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "light",
+      "name": "员工工作台",
+      "visibleTextNodes": 74,
+      "lowest": {
+        "name": "12 月 19 日 · 周六",
+        "fg": [
+          81,
+          103,
+          95
+        ],
+        "bg": [
+          245,
+          246,
+          239
+        ],
+        "contrast": 5.59,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "light",
+      "name": "语音设置与口令",
+      "visibleTextNodes": 95,
+      "lowest": {
+        "name": "12 月 19 日 · 周六",
+        "fg": [
+          81,
+          103,
+          95
+        ],
+        "bg": [
+          245,
+          246,
+          239
+        ],
+        "contrast": 5.59,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "light",
+      "name": "大字与窄屏",
+      "visibleTextNodes": 95,
+      "lowest": {
+        "name": "12 月 19 日 · 周六",
+        "fg": [
+          81,
+          103,
+          95
+        ],
+        "bg": [
+          245,
+          246,
+          239
+        ],
+        "contrast": 5.59,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "light",
+      "name": "历史试算",
+      "visibleTextNodes": 56,
+      "lowest": {
+        "name": "现场记录",
+        "fg": [
+          81,
+          103,
+          95
+        ],
+        "bg": [
+          240,
+          243,
+          238
+        ],
+        "contrast": 5.43,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "light",
+      "name": "一页说明",
+      "visibleTextNodes": 42,
+      "lowest": {
+        "name": "排班 30 分",
+        "fg": [
+          81,
+          103,
+          95
+        ],
+        "bg": [
+          255,
+          255,
+          255
+        ],
+        "contrast": 6.08,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "dark",
+      "name": "周班表",
+      "visibleTextNodes": 146,
+      "lowest": {
+        "name": "19 日",
+        "fg": [
+          178,
+          200,
+          191
+        ],
+        "bg": [
+          39,
+          84,
+          70
+        ],
+        "contrast": 4.87,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "dark",
+      "name": "可用时段弹窗",
+      "visibleTextNodes": 9,
+      "lowest": {
+        "name": "可添加多段时间。整班须落在同一段内，保存后将核对全员班表。",
+        "fg": [
+          178,
+          200,
+          191
+        ],
+        "bg": [
+          24,
+          38,
+          36
+        ],
+        "contrast": 8.88,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "dark",
+      "name": "时段错误提示",
+      "visibleTextNodes": 10,
+      "lowest": {
+        "name": "第 5 段结束时间须晚于开始时间。",
+        "fg": [
+          255,
+          201,
+          156
+        ],
+        "bg": [
+          70,
+          45,
+          32
+        ],
+        "contrast": 8.5,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "dark",
+      "name": "待补岗",
+      "visibleTextNodes": 154,
+      "lowest": {
+        "name": "19 日",
+        "fg": [
+          178,
+          200,
+          191
+        ],
+        "bg": [
+          39,
+          84,
+          70
+        ],
+        "contrast": 4.87,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "dark",
+      "name": "操作日志",
+      "visibleTextNodes": 26,
+      "lowest": {
+        "name": "成功",
+        "fg": [
+          161,
+          239,
+          203
+        ],
+        "bg": [
+          32,
+          69,
+          55
+        ],
+        "contrast": 7.99,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "dark",
+      "name": "全员核验",
+      "visibleTextNodes": 317,
+      "lowest": {
+        "name": "全员校验",
+        "fg": [
+          161,
+          239,
+          203
+        ],
+        "bg": [
+          45,
+          81,
+          69
+        ],
+        "contrast": 6.62,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "dark",
+      "name": "员工工作台",
+      "visibleTextNodes": 76,
+      "lowest": {
+        "name": "待上岗",
+        "fg": [
+          196,
+          248,
+          217
+        ],
+        "bg": [
+          35,
+          92,
+          73
+        ],
+        "contrast": 6.59,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "dark",
+      "name": "语音设置与口令",
+      "visibleTextNodes": 97,
+      "lowest": {
+        "name": "待上岗",
+        "fg": [
+          196,
+          248,
+          217
+        ],
+        "bg": [
+          35,
+          92,
+          73
+        ],
+        "contrast": 6.59,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "dark",
+      "name": "大字与窄屏",
+      "visibleTextNodes": 97,
+      "lowest": {
+        "name": "待上岗",
+        "fg": [
+          196,
+          248,
+          217
+        ],
+        "bg": [
+          35,
+          92,
+          73
+        ],
+        "contrast": 6.59,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "dark",
+      "name": "历史试算",
+      "visibleTextNodes": 56,
+      "lowest": {
+        "name": "历史试算",
+        "fg": [
+          161,
+          239,
+          203
+        ],
+        "bg": [
+          45,
+          81,
+          69
+        ],
+        "contrast": 6.62,
+        "threshold": 4.5
+      },
+      "failures": []
+    },
+    {
+      "theme": "dark",
+      "name": "一页说明",
+      "visibleTextNodes": 42,
+      "lowest": {
+        "name": "请核对播报的员工编号和班次。下岗后会读出实际工作时间和金额。已用",
+        "fg": [
+          255,
+          201,
+          156
+        ],
+        "bg": [
+          70,
+          45,
+          32
+        ],
+        "contrast": 8.5,
+        "threshold": 4.5
+      },
+      "failures": []
+    }
+  ]
+}

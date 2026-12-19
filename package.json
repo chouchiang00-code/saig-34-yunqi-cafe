@@ -1,0 +1,16 @@
+{
+  "name": "yunqi-cafe-34",
+  "version": "3.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:ui": "node tests/theme.mjs && node tests/logs.mjs && node tests/contrast.mjs && node tests/browser-flow.mjs",
+    "test:voice": "node tests/voice-test.mjs && node tests/continuous.mjs && node tests/voice-guards.mjs && node tests/multispeaker.mjs && node tests/whole-phrase.mjs && node tests/feedback-flow.mjs && node tests/feedback-flow.mjs --rejections && node tests/feedback-flow.mjs --clock",
+    "verify": "node tools/verify.mjs"
+  }
+}

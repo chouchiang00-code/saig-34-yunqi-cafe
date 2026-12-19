@@ -1,0 +1,192 @@
+{
+  "synthetic": true,
+  "timezone": "Asia/Shanghai",
+  "week_format": "1=周一, 2=周二, 3=周三, 4=周四, 5=周五, 6=周六, 7=周日",
+  "hourly_rate_cny": "24.00",
+  "training_required_for": "clock_in_only",
+  "employees": [
+    {"id": "E01", "trained": true, "availability": [
+      {"day": 1, "start": "12:45", "end": "16:15"},
+      {"day": 3, "start": "09:00", "end": "12:00"},
+      {"day": 3, "start": "15:45", "end": "19:00"},
+      {"day": 4, "start": "15:30", "end": "19:30"},
+      {"day": 5, "start": "13:00", "end": "19:00"},
+      {"day": 7, "start": "13:00", "end": "16:00"}
+    ]},
+    {"id": "E02", "trained": true, "availability": [
+      {"day": 1, "start": "12:45", "end": "16:15"},
+      {"day": 2, "start": "15:30", "end": "19:30"},
+      {"day": 3, "start": "09:00", "end": "12:00"},
+      {"day": 3, "start": "15:45", "end": "19:00"},
+      {"day": 4, "start": "12:45", "end": "16:15"},
+      {"day": 6, "start": "15:30", "end": "19:30"}
+    ]},
+    {"id": "E03", "trained": true, "availability": [
+      {"day": 1, "start": "09:00", "end": "12:30"},
+      {"day": 2, "start": "09:00", "end": "12:30"},
+      {"day": 4, "start": "16:00", "end": "19:00"},
+      {"day": 5, "start": "09:00", "end": "12:00"},
+      {"day": 5, "start": "15:45", "end": "19:00"},
+      {"day": 7, "start": "13:00", "end": "19:00"}
+    ]},
+    {"id": "E04", "trained": false, "availability": [
+      {"day": 1, "start": "15:30", "end": "19:30"},
+      {"day": 3, "start": "13:00", "end": "19:00"},
+      {"day": 5, "start": "09:00", "end": "12:30"},
+      {"day": 6, "start": "16:00", "end": "19:00"},
+      {"day": 7, "start": "09:00", "end": "12:00"},
+      {"day": 7, "start": "15:45", "end": "19:00"}
+    ]},
+    {"id": "E05", "trained": true, "availability": [
+      {"day": 1, "start": "09:00", "end": "12:00"},
+      {"day": 1, "start": "15:45", "end": "19:00"},
+      {"day": 2, "start": "16:00", "end": "19:00"},
+      {"day": 3, "start": "13:00", "end": "16:00"},
+      {"day": 5, "start": "09:00", "end": "12:30"},
+      {"day": 7, "start": "08:30", "end": "12:00"}
+    ]},
+    {"id": "E06", "trained": true, "availability": [
+      {"day": 1, "start": "12:45", "end": "16:15"},
+      {"day": 3, "start": "09:00", "end": "12:00"},
+      {"day": 3, "start": "15:45", "end": "19:00"},
+      {"day": 4, "start": "09:00", "end": "16:00"},
+      {"day": 6, "start": "13:00", "end": "16:00"},
+      {"day": 7, "start": "13:00", "end": "16:00"}
+    ]},
+    {"id": "E07", "trained": true, "availability": [
+      {"day": 1, "start": "09:00", "end": "16:00"},
+      {"day": 3, "start": "15:30", "end": "19:30"},
+      {"day": 4, "start": "09:00", "end": "12:00"},
+      {"day": 4, "start": "15:45", "end": "19:00"},
+      {"day": 5, "start": "09:00", "end": "16:00"},
+      {"day": 6, "start": "15:30", "end": "19:30"}
+    ]},
+    {"id": "E08", "trained": false, "availability": [
+      {"day": 2, "start": "15:30", "end": "19:30"},
+      {"day": 3, "start": "13:00", "end": "16:00"},
+      {"day": 5, "start": "13:00", "end": "16:00"},
+      {"day": 6, "start": "09:00", "end": "12:00"},
+      {"day": 6, "start": "15:45", "end": "19:00"},
+      {"day": 7, "start": "08:30", "end": "12:00"}
+    ]},
+    {"id": "E09", "trained": true, "availability": [
+      {"day": 1, "start": "16:00", "end": "19:00"},
+      {"day": 3, "start": "08:30", "end": "12:00"},
+      {"day": 4, "start": "13:00", "end": "16:00"},
+      {"day": 5, "start": "12:45", "end": "16:15"},
+      {"day": 7, "start": "09:00", "end": "12:00"},
+      {"day": 7, "start": "15:45", "end": "19:00"}
+    ]},
+    {"id": "E10", "trained": true, "availability": [
+      {"day": 1, "start": "09:00", "end": "12:00"},
+      {"day": 1, "start": "15:45", "end": "19:00"},
+      {"day": 2, "start": "13:00", "end": "16:00"},
+      {"day": 3, "start": "16:00", "end": "19:00"},
+      {"day": 4, "start": "12:45", "end": "16:15"},
+      {"day": 5, "start": "09:00", "end": "12:30"}
+    ]},
+    {"id": "E11", "trained": true, "availability": [
+      {"day": 1, "start": "15:30", "end": "19:30"},
+      {"day": 2, "start": "09:00", "end": "12:00"},
+      {"day": 2, "start": "15:45", "end": "19:00"},
+      {"day": 4, "start": "09:00", "end": "16:00"},
+      {"day": 5, "start": "09:00", "end": "16:00"},
+      {"day": 7, "start": "12:45", "end": "16:15"}
+    ]},
+    {"id": "E12", "trained": false, "availability": [
+      {"day": 1, "start": "13:00", "end": "16:00"},
+      {"day": 2, "start": "12:45", "end": "16:15"},
+      {"day": 3, "start": "09:00", "end": "12:00"},
+      {"day": 3, "start": "15:45", "end": "19:00"},
+      {"day": 6, "start": "13:00", "end": "16:00"},
+      {"day": 7, "start": "13:00", "end": "16:00"}
+    ]},
+    {"id": "E13", "trained": true, "availability": [
+      {"day": 2, "start": "08:30", "end": "12:00"},
+      {"day": 3, "start": "08:30", "end": "12:00"},
+      {"day": 4, "start": "13:00", "end": "19:00"},
+      {"day": 6, "start": "09:00", "end": "12:00"},
+      {"day": 6, "start": "15:45", "end": "19:00"},
+      {"day": 7, "start": "09:00", "end": "12:30"}
+    ]},
+    {"id": "E14", "trained": true, "availability": [
+      {"day": 1, "start": "09:00", "end": "12:30"},
+      {"day": 2, "start": "08:30", "end": "12:00"},
+      {"day": 4, "start": "09:00", "end": "12:30"},
+      {"day": 5, "start": "09:00", "end": "16:00"},
+      {"day": 7, "start": "09:00", "end": "12:00"},
+      {"day": 7, "start": "15:45", "end": "19:00"}
+    ]},
+    {"id": "E15", "trained": true, "availability": [
+      {"day": 2, "start": "09:00", "end": "12:00"},
+      {"day": 2, "start": "15:45", "end": "19:00"},
+      {"day": 4, "start": "09:00", "end": "12:30"},
+      {"day": 5, "start": "13:00", "end": "16:00"},
+      {"day": 6, "start": "12:45", "end": "16:15"},
+      {"day": 7, "start": "15:30", "end": "19:30"}
+    ]},
+    {"id": "E16", "trained": false, "availability": [
+      {"day": 1, "start": "15:30", "end": "19:30"},
+      {"day": 2, "start": "09:00", "end": "12:00"},
+      {"day": 2, "start": "15:45", "end": "19:00"},
+      {"day": 3, "start": "09:00", "end": "12:30"},
+      {"day": 4, "start": "16:00", "end": "19:00"},
+      {"day": 5, "start": "09:00", "end": "12:30"}
+    ]},
+    {"id": "E17", "trained": true, "availability": [
+      {"day": 1, "start": "09:00", "end": "16:00"},
+      {"day": 2, "start": "13:00", "end": "16:00"},
+      {"day": 3, "start": "09:00", "end": "12:00"},
+      {"day": 3, "start": "15:45", "end": "19:00"},
+      {"day": 5, "start": "08:30", "end": "12:00"},
+      {"day": 7, "start": "15:30", "end": "19:30"}
+    ]},
+    {"id": "E18", "trained": true, "availability": [
+      {"day": 1, "start": "16:00", "end": "19:00"},
+      {"day": 2, "start": "13:00", "end": "19:00"},
+      {"day": 5, "start": "12:45", "end": "16:15"},
+      {"day": 6, "start": "09:00", "end": "12:00"},
+      {"day": 6, "start": "15:45", "end": "19:00"},
+      {"day": 7, "start": "15:30", "end": "19:30"}
+    ]},
+    {"id": "E19", "trained": true, "availability": [
+      {"day": 1, "start": "13:00", "end": "19:00"},
+      {"day": 2, "start": "12:45", "end": "16:15"},
+      {"day": 3, "start": "16:00", "end": "19:00"},
+      {"day": 5, "start": "08:30", "end": "12:00"},
+      {"day": 6, "start": "09:00", "end": "12:00"},
+      {"day": 6, "start": "15:45", "end": "19:00"}
+    ]},
+    {"id": "E20", "trained": false, "availability": [
+      {"day": 2, "start": "09:00", "end": "12:00"},
+      {"day": 2, "start": "15:45", "end": "19:00"},
+      {"day": 3, "start": "12:45", "end": "16:15"},
+      {"day": 4, "start": "08:30", "end": "12:00"},
+      {"day": 5, "start": "08:30", "end": "12:00"},
+      {"day": 6, "start": "13:00", "end": "16:00"}
+    ]}
+  ],
+  "shifts": [
+    {"id": "D1A", "day": 1, "start": "09:00", "end": "12:00", "required": 1},
+    {"id": "D1B", "day": 1, "start": "13:00", "end": "16:00", "required": 2},
+    {"id": "D1C", "day": 1, "start": "16:00", "end": "19:00", "required": 2},
+    {"id": "D2A", "day": 2, "start": "09:00", "end": "12:00", "required": 2},
+    {"id": "D2B", "day": 2, "start": "13:00", "end": "16:00", "required": 2},
+    {"id": "D2C", "day": 2, "start": "16:00", "end": "19:00", "required": 2},
+    {"id": "D3A", "day": 3, "start": "09:00", "end": "12:00", "required": 2},
+    {"id": "D3B", "day": 3, "start": "13:00", "end": "16:00", "required": 2},
+    {"id": "D3C", "day": 3, "start": "16:00", "end": "19:00", "required": 1},
+    {"id": "D4A", "day": 4, "start": "09:00", "end": "12:00", "required": 2},
+    {"id": "D4B", "day": 4, "start": "13:00", "end": "16:00", "required": 2},
+    {"id": "D4C", "day": 4, "start": "16:00", "end": "19:00", "required": 2},
+    {"id": "D5A", "day": 5, "start": "09:00", "end": "12:00", "required": 2},
+    {"id": "D5B", "day": 5, "start": "13:00", "end": "16:00", "required": 2},
+    {"id": "D5C", "day": 5, "start": "16:00", "end": "19:00", "required": 2},
+    {"id": "D6A", "day": 6, "start": "09:00", "end": "12:00", "required": 2},
+    {"id": "D6B", "day": 6, "start": "13:00", "end": "16:00", "required": 2},
+    {"id": "D6C", "day": 6, "start": "16:00", "end": "19:00", "required": 2},
+    {"id": "D7A", "day": 7, "start": "09:00", "end": "12:00", "required": 2},
+    {"id": "D7B", "day": 7, "start": "13:00", "end": "16:00", "required": 2},
+    {"id": "D7C", "day": 7, "start": "16:00", "end": "19:00", "required": 2}
+  ]
+}

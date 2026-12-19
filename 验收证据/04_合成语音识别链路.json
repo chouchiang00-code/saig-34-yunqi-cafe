@@ -1,0 +1,293 @@
+{
+  "date": "2026-12-18T14:56:01.057Z",
+  "engine": "Paraformer 中文 + MS-2052-80-DESK",
+  "fixture": "Microsoft Huihui Desktop 合成语音 → Web Audio 测试输入 → 应用 AudioWorklet → 本机双引擎识别 → 业务状态。物理麦克风未测试。",
+  "steps": [
+    {
+      "phrase": "查看今日班次",
+      "token": "today",
+      "confidence": 0.9907,
+      "expectedToken": "today",
+      "versionBefore": 1,
+      "versionAfter": 1,
+      "deltaExpected": 0,
+      "feedback": "E04，今天周五，没有排班。"
+    },
+    {
+      "phrase": "上岗",
+      "token": "start",
+      "confidence": 0.99,
+      "expectedToken": "start",
+      "versionBefore": 1,
+      "versionAfter": 1,
+      "deltaExpected": 0,
+      "feedback": "请先完成线上培训打卡。"
+    },
+    {
+      "phrase": "开始培训",
+      "token": "lesson",
+      "confidence": 0.9879,
+      "expectedToken": "lesson",
+      "versionBefore": 1,
+      "versionAfter": 1,
+      "deltaExpected": 0,
+      "feedback": "开工前，先检查。确认网络、耳机和设备连接正常，核对今天的班次。 接待时，请先问候。复述顾客需求。不确定时请现场同事协助，不收集私人信息。 离开前，做好交接。暂离请先暂停计时。确认交接完成，再下岗并核对工时。"
+    },
+    {
+      "phrase": "培训打卡",
+      "token": "train",
+      "confidence": 0.9924,
+      "expectedToken": "train",
+      "versionBefore": 1,
+      "versionAfter": 1,
+      "deltaExpected": 0,
+      "feedback": "E04，尚未执行。点“开始说话”后说“确认打卡”，或点下方按钮。"
+    },
+    {
+      "phrase": "确认打卡",
+      "token": "confirm-train",
+      "confidence": 0.9911,
+      "expectedToken": "confirm-train",
+      "versionBefore": 1,
+      "versionAfter": 2,
+      "deltaExpected": 1,
+      "feedback": "已完成培训打卡。"
+    },
+    {
+      "phrase": "上岗",
+      "token": "start",
+      "confidence": 0.9901,
+      "expectedToken": "start",
+      "versionBefore": 2,
+      "versionAfter": 2,
+      "deltaExpected": 0,
+      "feedback": "E04，尚未执行。点“开始说话”后说“确认上岗”，或点下方按钮。"
+    },
+    {
+      "phrase": "确认下岗",
+      "token": "confirm-finish",
+      "confidence": 0.9916,
+      "expectedToken": "confirm-finish",
+      "versionBefore": 2,
+      "versionAfter": 2,
+      "deltaExpected": 0,
+      "feedback": "没有匹配的待确认操作，状态未改变。"
+    },
+    {
+      "phrase": "今天天气真好",
+      "token": "ignore",
+      "confidence": 0.3568,
+      "expectedToken": "ignore",
+      "versionBefore": 2,
+      "versionAfter": 2,
+      "deltaExpected": 0,
+      "feedback": "未识别为可执行口令。听到声音，但没听清口令。请说“查看班次”，或用“整句说话”。"
+    },
+    {
+      "phrase": "不要上岗",
+      "token": "ignore",
+      "confidence": 0.9929,
+      "expectedToken": "ignore",
+      "versionBefore": 2,
+      "versionAfter": 2,
+      "deltaExpected": 0,
+      "feedback": "未识别为可执行口令。没有执行任何操作。请核对口令。"
+    },
+    {
+      "phrase": "暂时不要确认暂停",
+      "token": "ignore",
+      "confidence": 0.9923,
+      "expectedToken": "ignore",
+      "versionBefore": 2,
+      "versionAfter": 2,
+      "deltaExpected": 0,
+      "feedback": "未识别为可执行口令。没有执行任何操作。请核对口令。"
+    },
+    {
+      "phrase": "暂停计时以后会保留我的工时吗",
+      "token": "ignore",
+      "confidence": 0.9907,
+      "expectedToken": "ignore",
+      "versionBefore": 2,
+      "versionAfter": 2,
+      "deltaExpected": 0,
+      "feedback": "未识别为可执行口令。这句像提问，没有执行任何操作。确认时请只说“确认”加动作。"
+    },
+    {
+      "phrase": "上岗",
+      "token": "start",
+      "confidence": 0.9906,
+      "expectedToken": "start",
+      "versionBefore": 2,
+      "versionAfter": 2,
+      "deltaExpected": 0,
+      "feedback": "E04，尚未执行。点“开始说话”后说“确认上岗”，或点下方按钮。"
+    },
+    {
+      "phrase": "确认上岗",
+      "token": "confirm-start",
+      "confidence": 0.9912,
+      "expectedToken": "confirm-start",
+      "versionBefore": 2,
+      "versionAfter": 3,
+      "deltaExpected": 1,
+      "feedback": "已上岗。"
+    },
+    {
+      "phrase": "暂停",
+      "token": "pause",
+      "confidence": 0.9869,
+      "expectedToken": "pause",
+      "versionBefore": 3,
+      "versionAfter": 3,
+      "deltaExpected": 0,
+      "feedback": "E04，尚未执行。点“开始说话”后说“确认暂停”，或点下方按钮。"
+    },
+    {
+      "phrase": "确认暂停",
+      "token": "confirm-pause",
+      "confidence": 0.9891,
+      "expectedToken": "confirm-pause",
+      "versionBefore": 3,
+      "versionAfter": 4,
+      "deltaExpected": 1,
+      "feedback": "已暂停。"
+    },
+    {
+      "phrase": "查看工时",
+      "token": "time",
+      "confidence": 0.9924,
+      "expectedToken": "time",
+      "versionBefore": 4,
+      "versionAfter": 4,
+      "deltaExpected": 0,
+      "feedback": "E04，休息中，净工时 4 秒，已休息 2 秒，预计 0.03 元。"
+    },
+    {
+      "phrase": "继续",
+      "token": "resume",
+      "confidence": 0.9809,
+      "expectedToken": "resume",
+      "versionBefore": 4,
+      "versionAfter": 4,
+      "deltaExpected": 0,
+      "feedback": "E04，尚未执行。点“开始说话”后说“确认继续”，或点下方按钮。"
+    },
+    {
+      "phrase": "确认继续",
+      "token": "confirm-resume",
+      "confidence": 0.9902,
+      "expectedToken": "confirm-resume",
+      "versionBefore": 4,
+      "versionAfter": 5,
+      "deltaExpected": 1,
+      "feedback": "已继续。"
+    },
+    {
+      "phrase": "先别下岗",
+      "token": "ignore",
+      "confidence": 0.9916,
+      "expectedToken": "ignore",
+      "versionBefore": 5,
+      "versionAfter": 5,
+      "deltaExpected": 0,
+      "feedback": "未识别为可执行口令。没有执行任何操作。请核对口令。"
+    },
+    {
+      "phrase": "下岗",
+      "token": "finish",
+      "confidence": 0.9883,
+      "expectedToken": "finish",
+      "versionBefore": 5,
+      "versionAfter": 5,
+      "deltaExpected": 0,
+      "feedback": "E04，尚未执行。点“开始说话”后说“确认下岗”，或点下方按钮。"
+    },
+    {
+      "phrase": "确认下岗以后应该注意哪些事项",
+      "token": "ignore",
+      "confidence": 0,
+      "expectedToken": "ignore",
+      "versionBefore": 5,
+      "versionAfter": 5,
+      "deltaExpected": 0,
+      "feedback": "未识别为可执行口令。这句像提问，没有执行任何操作。确认时请只说“确认”加动作。"
+    },
+    {
+      "phrase": "下岗",
+      "token": "finish",
+      "confidence": 0.9899,
+      "expectedToken": "finish",
+      "versionBefore": 5,
+      "versionAfter": 5,
+      "deltaExpected": 0,
+      "feedback": "E04，尚未执行。点“开始说话”后说“确认下岗”，或点下方按钮。"
+    },
+    {
+      "phrase": "取消",
+      "token": "cancel",
+      "confidence": 0.9913,
+      "expectedToken": "cancel",
+      "versionBefore": 5,
+      "versionAfter": 5,
+      "deltaExpected": 0,
+      "feedback": "已取消，状态未改变。"
+    },
+    {
+      "phrase": "确认下岗",
+      "token": "confirm-finish",
+      "confidence": 0.9916,
+      "expectedToken": "confirm-finish",
+      "versionBefore": 5,
+      "versionAfter": 5,
+      "deltaExpected": 0,
+      "feedback": "没有匹配的待确认操作，状态未改变。"
+    },
+    {
+      "phrase": "下岗",
+      "token": "finish",
+      "confidence": 0.9898,
+      "expectedToken": "finish",
+      "versionBefore": 5,
+      "versionAfter": 5,
+      "deltaExpected": 0,
+      "feedback": "E04，尚未执行。点“开始说话”后说“确认下岗”，或点下方按钮。"
+    },
+    {
+      "phrase": "确认下岗",
+      "token": "confirm-finish",
+      "confidence": 0.9916,
+      "expectedToken": "confirm-finish",
+      "versionBefore": 5,
+      "versionAfter": 6,
+      "deltaExpected": 1,
+      "feedback": "已下岗。麦克风已关闭。"
+    }
+  ],
+  "browser": "159.0.8154.60",
+  "final": {
+    "id": 2,
+    "events": [
+      {
+        "kind": "start",
+        "at": 1797605798483
+      },
+      {
+        "kind": "pause",
+        "at": 1797605803318
+      },
+      {
+        "kind": "resume",
+        "at": 1797605810403
+      },
+      {
+        "kind": "finish",
+        "at": 1797605831329
+      }
+    ],
+    "rateFen": 2400,
+    "fen": 17,
+    "seconds": 25
+  },
+  "status": "通过"
+}

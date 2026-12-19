@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153f36">
+  <meta name="voice-feedback" content="3.1.1">
+  <meta name="application-name" content="voice-enhanced-3">
+  <title>云栖咖啡 · 远程工作台 3.2.0</title>
+  <script src="/theme.mjs"></script>
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="stylesheet" href="/site.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a href="#main" class="skip" id="skip">跳至主要内容</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <div class="brand"><img width="46" height="46" src="/mark.svg" alt=""><div><b>云栖咖啡</b><small>远程工作台</small></div></div>
+      <nav id="nav" aria-label="工作区"></nav>
+      <div class="tools">
+        <div class="mic-tools">
+          <button id="mic-toggle" type="button" aria-controls="voice-panel" aria-pressed="false" aria-keyshortcuts="Alt+M" title="点击开始麦克风语控 · Alt + M"></button>
+          <button id="mic-options" type="button" aria-controls="voice-panel" aria-label="语音设置与口令" title="语音设置与口令"></button>
+        </div>
+        <button id="large" type="button" aria-pressed="false"><span class="type-mark" aria-hidden="true">A<span>+</span></span>大字</button>
+        <label class="theme-picker">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <g class="system"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3M8 20h8"/></g>
+            <g class="light"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+            <path class="dark" d="M20.5 14A9 9 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z"/>
+          </svg>
+          <select id="theme" aria-label="外观主题" title="外观主题">
+            <option value="system">跟随系统</option>
+            <option value="light">浅色模式</option>
+            <option value="dark">深色模式</option>
+          </select>
+        </label>
+        <button id="help" type="button" aria-label="使用帮助" title="使用帮助"></button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <div id="network" role="alert" hidden></div>
+    <div id="voice-shell" hidden></div>
+    <main id="main" tabindex="-1"><p class="panel">正在读取本机班表…</p></main>
+    <noscript>请启用浏览器 JavaScript 后再使用工作台。</noscript>
+    <footer>
+      <span>本机演示 · 仅含虚构编号 E01–E20 · 北京时间 · AI 辅助绘制原创插画</span>
+      <div>
+        <a href="/guide.html" target="_blank" rel="noopener">一页说明<span class="sr">（在新标签页打开）</span></a>
+        <button type="button" id="open-logs" aria-haspopup="dialog">操作日志</button>
+        <button type="button" id="reset">复位演示数据</button>
+      </div>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-atomic="true"></div>
+  <div id="errors" class="toast error" role="alert" aria-atomic="true"></div>
+  <dialog aria-labelledby="modal-title" id="modal"></dialog>
+</body></html>

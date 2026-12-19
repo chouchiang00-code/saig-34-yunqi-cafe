@@ -1,0 +1,14 @@
+runtime/
+_working/
+node_modules/
+__pycache__/
+*.pyc
+*.zip
+*.sqlite*
+*.db
+*.db-*
+*.log
+.env
+.env.*
+Thumbs.db
+.DS_Store

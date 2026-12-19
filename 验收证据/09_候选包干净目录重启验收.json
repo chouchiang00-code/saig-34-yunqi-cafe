@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-18T15:01:34.112Z",
+  "type": "独立解压副本，目录名含中文与空格。启动前无 runtime，按端口 8134 持久化并独立重启。",
+  "verification": "已核对 123 个文件，全部与 SHA-256 清单一致。",
+  "serverHash": "05449d66c6f89ff4cdd77e20586c2d05b616bcb37348fb74120ad1dc54471c63",
+  "speechHash": "f3d8b68c0b06d23b3a0ca6d84954f98c18ed44350f66ea6f5912eb1eed0056c0",
+  "node": "v24.18.0",
+  "checks": [
+    {
+      "title": "源代码、种子、说明与五张截图通过包内校验",
+      "status": "通过",
+      "details": "已核对 123 个文件，全部与 SHA-256 清单一致。"
+    },
+    {
+      "title": "从空目录首次启动，20 人初始班表与语音组件就绪",
+      "status": "通过",
+      "details": {
+        "people": 20,
+        "covered": 40,
+        "caps": {
+          "available": true,
+          "engine": "Paraformer 中文 + MS-2052-80-DESK",
+          "native": true,
+          "mandarin": true,
+          "release": "3.0"
+        }
+      }
+    },
+    {
+      "title": "3.1.1 语音反馈默认开启，可在解压后试听，完成后自动回到待机，数据未变",
+      "status": "通过",
+      "details": {
+        "preview": "正在播报。你好，我是云栖。你可以问我，今天上什么班？"
+      }
+    },
+    {
+      "title": "解压后真实离线识别，回声与轻声查班成功，疑问、否定和跨来源输入均未执行",
+      "status": "通过",
+      "details": {
+        "fixture": "Yaoyao 离线合成音，非现场真人",
+        "receipt": [
+          {
+            "text": "查看今日班次",
+            "style": "echo",
+            "token": "today",
+            "reason": "matched",
+            "source": "mandarin",
+            "confidence": null
+          },
+          {
+            "text": "查看今日班次",
+            "style": "quiet",
+            "token": "today",
+            "reason": "matched",
+            "source": "both",
+            "confidence": 0.9942
+          },
+          {
+            "text": "确认下岗吗",
+            "style": "clean",
+            "token": "ignore",
+            "reason": "question",
+            "confidence": 0.978
+          },
+          {
+            "text": "不要确认下岗",
+            "style": "clean",
+            "token": "ignore",
+            "reason": "negative",
+            "confidence": 0.9796
+          }
+        ]
+      }
+    },
+    {
+      "title": "实改 E01，D5C 缺岗",
+      "status": "通过",
+      "details": "1 个班次待补岗\n\nD5C · 周五 16:00–19:00 缺 1 人　覆盖整班且可排的员工只有 1 人。请协商延长可用时段，或缩短本班。\n\n调整需求"
+    },
+    {
+      "title": "先培训后上岗，本机打卡成功并暂停",
+      "status": "通过",
+      "details": {
+        "trainedAt": 1797606104810,
+        "elapsed": "00:00:01"
+      }
+    },
+    {
+      "title": "关闭服务并重新启动，新的浏览器会话恢复暂停与培训",
+      "status": "通过",
+      "details": {
+        "elapsed": "00:00:01",
+        "version": 6
+      }
+    },
+    {
+      "title": "继续和下岗后仅一笔，复算相符且拒绝重复提交",
+      "status": "通过",
+      "details": {
+        "result": {
+          "id": 4,
+          "events": [
+            {
+              "kind": "start",
+              "at": 1797606104863
+            },
+            {
+              "kind": "pause",
+              "at": 1797606106128
+            },
+            {
+              "kind": "resume",
+              "at": 1797606107297
+            },
+            {
+              "kind": "finish",
+              "at": 1797606108564
+            }
+          ],
+          "rateFen": 2400,
+          "fen": 1,
+          "seconds": 2
+        },
+        "duplicateResponse": 422
+      }
+    },
+    {
+      "title": "历史示例与在线一页说明均可复核",
+      "status": "通过",
+      "details": {
+        "amount": "22.00",
+        "guideStatus": 200
+      }
+    },
+    {
+      "title": "跨来源变更与运行文件直读遭拒，演示记录不变",
+      "status": "通过",
+      "details": {
+        "foreignOrigin": 403,
+        "runtimeFile": 404
+      }
+    },
+    {
+      "title": "只复位测试副本，未修改其他进程或端口",
+      "status": "通过"
+    }
+  ],
+  "browser": "159.0.8154.60",
+  "status": "通过"
+}

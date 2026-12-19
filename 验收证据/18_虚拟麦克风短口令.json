@@ -1,0 +1,97 @@
+{
+  "time": "2026-12-18T14:54:19.848Z",
+  "mode": "用 Chromium 的文件输入虚拟麦克风复核短语。测试人声全部为慧慧合成。只检查识别结果，无物理设备访问。",
+  "rows": [
+    {
+      "word": "继续",
+      "lead": 0.6,
+      "token": "resume",
+      "expected": "resume",
+      "equal": true,
+      "confidence": 0.9875,
+      "duration": 2.0773125
+    },
+    {
+      "word": "继续",
+      "lead": 1,
+      "token": "resume",
+      "expected": "resume",
+      "equal": true,
+      "confidence": 0.9874,
+      "duration": 2.4773125
+    },
+    {
+      "word": "暂停",
+      "lead": 0.55,
+      "token": "pause",
+      "expected": "pause",
+      "equal": true,
+      "confidence": 0.9854,
+      "duration": 2.1973125
+    },
+    {
+      "word": "上岗",
+      "lead": 0.55,
+      "token": "start",
+      "expected": "start",
+      "equal": true,
+      "confidence": 0.9847,
+      "duration": 2.130625
+    },
+    {
+      "word": "下岗",
+      "lead": 0.55,
+      "token": "finish",
+      "expected": "finish",
+      "equal": true,
+      "confidence": 0.9855,
+      "duration": 2.144
+    },
+    {
+      "word": "确认下岗",
+      "lead": 0.55,
+      "token": "confirm-finish",
+      "expected": "confirm-finish",
+      "equal": true,
+      "confidence": 0.9919,
+      "duration": 2.5573125
+    },
+    {
+      "word": "查看今日班次",
+      "lead": 0.55,
+      "token": "today",
+      "expected": "today",
+      "equal": true,
+      "confidence": 0.991,
+      "duration": 2.9973125
+    },
+    {
+      "word": "继续计时",
+      "lead": 0.55,
+      "token": "resume",
+      "expected": "resume",
+      "equal": true,
+      "confidence": 0.9924,
+      "duration": 2.5173125
+    },
+    {
+      "word": "暂停计时",
+      "lead": 0.55,
+      "token": "pause",
+      "expected": "pause",
+      "equal": true,
+      "confidence": 0.9933,
+      "duration": 2.610625
+    },
+    {
+      "word": "停止语音",
+      "lead": 0.55,
+      "token": "stop",
+      "expected": "stop",
+      "equal": true,
+      "confidence": 0.99,
+      "duration": 2.450625
+    }
+  ],
+  "browser": "159.0.8154.60"
+}

@@ -1,0 +1,8 @@
+# Preserve the bytes checked by tools/verify.mjs on every platform.
+* -text
+*.exe binary
+*.dll binary
+*.node binary
+*.onnx binary
+*.png binary
+*.pdf binary

@@ -1,0 +1,180 @@
+{
+  "at": "2026-12-18T14:55:14.536Z",
+  "mode": "独立 8534 端口。输入是合成普通话测试流，使用应用双引擎和真实业务状态。播放由浏览器 Web Audio 实时渲染，测试浏览器静音，用分析器测波形，再对播放缓冲区进行本机中文转写。不启用真实麦克风或系统读屏，不代表扬声器听感。",
+  "checks": [
+    "首次默认启用语音反馈",
+    "试听有真实输出，没有申请麦克风或发出识别请求",
+    "按当前班表读员工、星期和起止时间",
+    "重播音频一致，不重复识别或提交",
+    "关闭后查班仅显示文字",
+    "刷新后保留关闭偏好",
+    "下岗麦克风已释放，结算播报包含实际秒数和金额",
+    "播报期间未打开输入音轨，八条口令只做三次业务写入",
+    "重听结算不重复计费，Esc 立即停播"
+  ],
+  "errors": [],
+  "responses": [
+    {
+      "label": "正在播报。你好，我是云栖。你可以问我，今天上什么班？",
+      "seconds": 5.217979166666667,
+      "rate": 1,
+      "peak": 0.8022509217262268,
+      "blocks": 303,
+      "ended": true,
+      "track": "none",
+      "digest": "cc9a8be6c9c010a9b45547b88ec76e366e03836061f60675a4af9803da962939",
+      "transcript": "你好我是云栖你可以问我今天上什么班",
+      "testStep": "试听"
+    },
+    {
+      "label": "正在播报。员工十七号，今天是周五。您的班次是，九点到十二点。",
+      "seconds": 5.018770833333333,
+      "rate": 1,
+      "peak": 0.7641344666481018,
+      "blocks": 278,
+      "ended": true,
+      "track": "none",
+      "digest": "84e618d643280a19e02e5684c1f956fd13f5441bbc1ddcc0936bd7a79bd28628",
+      "transcript": "员工十七号今天是周五您的班次是九点到十二点",
+      "testStep": "点击查班"
+    },
+    {
+      "label": "正在播报。员工十七号，今天是周五。您的班次是，九点到十二点。",
+      "seconds": 5.018770833333333,
+      "rate": 1,
+      "peak": 0.06979748606681824,
+      "blocks": 2,
+      "ended": false,
+      "track": "none",
+      "digest": "84e618d643280a19e02e5684c1f956fd13f5441bbc1ddcc0936bd7a79bd28628",
+      "transcript": "员工十七号今天是周五您的班次是九点到十二点",
+      "testStep": "重播"
+    },
+    {
+      "label": "正在播报。语音反馈已开启。",
+      "seconds": 1.7229166666666667,
+      "rate": 1,
+      "peak": 0.05000680312514305,
+      "blocks": 2,
+      "ended": false,
+      "track": "none",
+      "digest": "595eaa834390ee504da381d0432224fc88220c3a69d4e27299a5052438db9410",
+      "transcript": "语音反馈已开启",
+      "testStep": "重新开启"
+    },
+    {
+      "label": "正在播报，收音已暂停。员工四号，今天是周五。今天没有排班。",
+      "seconds": 3.759729166666667,
+      "rate": 1,
+      "peak": 0.7158992290496826,
+      "blocks": 208,
+      "ended": true,
+      "track": "live",
+      "digest": "5259040bf1d991c8ba7414069ca2a77788127778c76038db0291c7ef3d0947cd",
+      "transcript": "员工四号今天是周五今天没有排班",
+      "testStep": "查看今日班次"
+    },
+    {
+      "label": "正在播报，收音已暂停。请先完成线上培训打卡，再上岗。",
+      "seconds": 3.522375,
+      "rate": 1,
+      "peak": 0.7100635766983032,
+      "blocks": 195,
+      "ended": true,
+      "track": "live",
+      "digest": "071476aae8b08f664b68ef983e53277f158f20342c6d696b658af4df2338eb27",
+      "transcript": "请先完成线上培训打卡再上岗",
+      "testStep": "上岗"
+    },
+    {
+      "label": "正在播报，收音已暂停。员工四号，准备培训打卡。请说，确认打卡，或取消。",
+      "seconds": 5.8904375,
+      "rate": 1,
+      "peak": 0.7158992290496826,
+      "blocks": 327,
+      "ended": true,
+      "track": "live",
+      "digest": "645f3b24b5deee4867a0c8ecb7dcec6f7321da3745c14f6d8dc365d8ba89d422",
+      "transcript": "员工四号准备培训打卡请说确认打卡或取消",
+      "testStep": "培训打卡"
+    },
+    {
+      "label": "正在播报，收音已暂停。员工四号，已完成培训打卡，现在可以上岗了。",
+      "seconds": 4.3506875,
+      "rate": 1,
+      "peak": 0.7158992290496826,
+      "blocks": 242,
+      "ended": true,
+      "track": "live",
+      "digest": "0dfa0548ce1d34050c45c34dad76a07dba5a937d103bf21415cb951123d678ed",
+      "transcript": "员工四号已完成培训打卡现在可以上岗了",
+      "testStep": "确认打卡"
+    },
+    {
+      "label": "正在播报，收音已暂停。员工四号，准备上岗。请说，确认上岗，或取消。",
+      "seconds": 5.503,
+      "rate": 1,
+      "peak": 0.7158992290496826,
+      "blocks": 305,
+      "ended": true,
+      "track": "live",
+      "digest": "4610676bd6c2d83210d15a0f8530c39430aede50fba016c0f9638e8c98a5a2cb",
+      "transcript": "员工四号准备上岗请说确认上岗或取消",
+      "testStep": "上岗"
+    },
+    {
+      "label": "正在播报，收音已暂停。员工四号，已上岗，开始计时。",
+      "seconds": 2.9911458333333334,
+      "rate": 1,
+      "peak": 0.7158992290496826,
+      "blocks": 165,
+      "ended": true,
+      "track": "live",
+      "digest": "8b4efeae51a353c1119183a3144658091aa2666b9f7a72aabb5d6824c43ab163",
+      "transcript": "员工四号已上岗开始计时",
+      "testStep": "确认上岗"
+    },
+    {
+      "label": "正在播报，收音已暂停。员工四号，准备下岗结算。请说，确认下岗，或取消。",
+      "seconds": 5.918666666666667,
+      "rate": 1,
+      "peak": 0.7158992290496826,
+      "blocks": 328,
+      "ended": true,
+      "track": "live",
+      "digest": "bdda525c1454aa94de67d4ab11ab1f3efd4c7bc0c6897e4f4e0eb38362818386",
+      "transcript": "员工四号准备下岗结算请说确认下岗或取消",
+      "testStep": "下岗"
+    },
+    {
+      "label": "正在播报。员工四号，已下岗。实际工作时间，十四秒。本次结算金额为，零元九分。",
+      "seconds": 6.8788125,
+      "rate": 1,
+      "peak": 0.7158992290496826,
+      "blocks": 381,
+      "ended": true,
+      "track": "ended",
+      "digest": "865f5d3b79b64ff6cc682f9590f8015713a2ae28bed0999e876d175e19d9db8f",
+      "transcript": "员工四号已下岗实际工作时间十四秒本次结算金额为零元九分",
+      "testStep": "确认下岗"
+    },
+    {
+      "label": "正在播报。员工四号，已下岗。实际工作时间，十四秒。本次结算金额为，零元九分。",
+      "seconds": 6.8788125,
+      "rate": 1,
+      "peak": 0.0747031569480896,
+      "blocks": 2,
+      "ended": false,
+      "track": "ended",
+      "digest": "865f5d3b79b64ff6cc682f9590f8015713a2ae28bed0999e876d175e19d9db8f",
+      "transcript": "员工四号已下岗实际工作时间十四秒本次结算金额为零元九分",
+      "testStep": "重听下岗结算"
+    }
+  ],
+  "browser": "159.0.8154.60",
+  "receipt": {
+    "seconds": 14,
+    "fen": 9
+  },
+  "status": "通过"
+}

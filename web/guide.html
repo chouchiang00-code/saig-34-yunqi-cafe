@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云栖咖啡 · 语音反馈版使用说明</title>
+<meta name="theme-color" content="#153f36">
+<script src="theme.mjs"></script>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="guide"><main>
+<header>
+  <div><p>SAIG 34　·　云栖咖啡　/　远程工作台 3.2.0</p>
+  <h1>助残机器人咖啡厅<br>远程上岗排班</h1></div>
+  <img src="illustration.svg" alt="">
+</header>
+<p class="intro">排班员和在家接待的残疾人同胞可以排班、打卡和核对工时。使用虚构编号 E01 至 E20，本机演示不连接真实机器人或支付系统。</p>
+<section class="launch">
+ <h2>Windows 启动与试听</h2>
+ <p>在 64 位 Windows 装好 Node.js 22.13+，完整解压并双击 <b>00 双击打开.exe</b>，保留窗口。用 Chrome 或 Edge 打开 <a href="http://127.0.0.1:9036/#staff">http://127.0.0.1:9036/#staff</a>，以窗口内地址为准。顶部可切换浅色、深色或跟随系统。</p>
+</section>
+<section>
+ <h2><span>01</span> 排班员核对覆盖情况 <small>排班 30 分</small></h2>
+ <p>打开“排班管理 → 全员校验”。整班必须落在同一可用段内，班次可首尾相接，同人不能重叠。先满足需求，再均衡工时。实测 20 人、120 个可用时段、21 班，共 <b>40 人次全部覆盖</b>，每人两班共 6 小时。</p>
+ <p>将 E01 周五结束时间由 19:00 改成 18:59，保存后仅 <b>D5C 缺 1 人</b>。可说“查看缺口”或“全员校验”。点击“恢复示例班表”即可还原。</p>
+</section>
+<section>
+ <h2><span>02</span> 员工查班、语音确认与计时 <small>辅助操作 25 分</small></h2>
+ <p>先点<b>“语音反馈”旁的“试听”</b>，无需开麦。默认用普通话播报结果。点“再听一次”只重播，不重复打卡。用讲述人时可关闭自动播报。麦克风旁的箭头可调整声音和语速。</p>
+ <p>点<b>“麦克风语控”或按 Alt + M</b>，允许收音。播报时暂停收音，等“正在听”后再说。停顿较多时点“整句说话”，在 6 秒内点“说完识别”。E04 要先读完课程并打卡。</p>
+ <p><b>查看今日班次 → 开始培训 → 培训打卡 → 确认打卡 → 上岗 → 确认上岗</b>。暂停、继续和下岗同样要说“确认”加动作。说“取消”或按 Esc 停止。连续模式最长 90 秒。无麦克风可用 Tab 和回车。</p>
+ <p class="pending-line">请核对播报的员工编号和班次。下岗后会读出实际工作时间和金额。已用合成输入检查播报，真人口令与系统读屏仍待现场复核。</p>
+</section>
+<section>
+ <h2><span>03</span> 核对工时和金额 <small>计时 25 分</small></h2>
+ <p>“工时结算”分为现场记录和独立历史试算。按本机服务时间记录，休息不计费，各段合计后取完整净秒数，按整班四舍五入到分。实测暂停刷新可恢复，重复下岗只结算一次。</p>
+ <p class="example">09:00 上岗　09:20 暂停　09:35 继续　10:10 下岗<br><b>扣除 15 分钟休息，净工时 55 分钟。3300 秒 × 24 元 / 小时 ÷ 3600 = 22.00 元</b></p>
+</section>
+<section class="notes">
+ <h2>样例、隐私与复位 <small>说明 20 分</small></h2>
+ <p>样例来自 cafe34.json，时间按北京时间显示。音频仅在本机内存处理。页脚可查看“操作日志”。复位演示数据会保留日志。演示结束后关闭启动窗口。</p>
+</section>
+<footer><span>AI 辅助绘制原创插画　·　测试结果供复验，分数以官方验收为准</span><span>1 / 1</span></footer>
+</main></body></html>

@@ -1,0 +1,72 @@
+[
+  {
+    "channel": "chrome",
+    "version": "159.0.8154.60",
+    "checks": [],
+    "requests": [],
+    "errors": [],
+    "scope": "仅测试语音输出，无头静音浏览器和分析器。禁止接触麦克风与任何业务写入。",
+    "permission": "denied",
+    "denied": "正在播报。请先在浏览器里允许使用麦克风。",
+    "permissionText": "麦克风未获授权。请在地址栏的站点权限中允许麦克风，再重试。也可用 Tab 和回车操作。 本次未确认的操作已取消。",
+    "deniedPlayback": {
+      "peak": 0.6226978302001953,
+      "n": 159,
+      "rate": 1,
+      "length": 3.1136875,
+      "sampleRate": 48000,
+      "ended": true
+    },
+    "day": 5,
+    "employee": "E17",
+    "shift": [
+      "09:00",
+      "12:00"
+    ],
+    "text": "正在播报。员工十七号，今天是周五。您的班次是，九点到十二点。",
+    "caption": "E17，今天周五，09:00 至 12:00，D5A。",
+    "output": {
+      "peak": 0.7641344666481018,
+      "n": 251,
+      "rate": 1,
+      "length": 5.018770833333333,
+      "sampleRate": 48000,
+      "ended": true
+    }
+  },
+  {
+    "channel": "msedge",
+    "version": "159.0.4402.55",
+    "checks": [],
+    "requests": [],
+    "errors": [],
+    "scope": "仅测试语音输出，无头静音浏览器和分析器。禁止接触麦克风与任何业务写入。",
+    "permission": "denied",
+    "denied": "正在播报。请先在浏览器里允许使用麦克风。",
+    "permissionText": "麦克风未获授权。请在地址栏的站点权限中允许麦克风，再重试。也可用 Tab 和回车操作。 本次未确认的操作已取消。",
+    "deniedPlayback": {
+      "peak": 0.6226978302001953,
+      "n": 159,
+      "rate": 1,
+      "length": 3.1136875,
+      "sampleRate": 48000,
+      "ended": true
+    },
+    "day": 5,
+    "employee": "E17",
+    "shift": [
+      "09:00",
+      "12:00"
+    ],
+    "text": "正在播报。员工十七号，今天是周五。您的班次是，九点到十二点。",
+    "caption": "E17，今天周五，09:00 至 12:00，D5A。",
+    "output": {
+      "peak": 0.7641344666481018,
+      "n": 251,
+      "rate": 1,
+      "length": 5.018770833333333,
+      "sampleRate": 48000,
+      "ended": true
+    }
+  }
+]
