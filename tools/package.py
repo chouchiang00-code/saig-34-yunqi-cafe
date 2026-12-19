@@ -7,7 +7,7 @@ import re
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = (ROOT / (sys.argv[1] if len(sys.argv) > 1 else "SAIG34-Voice-3.2.0.zip")).resolve()
+TARGET = (ROOT / (sys.argv[1] if len(sys.argv) > 1 else "SAIG34-Voice-3.3.0.zip")).resolve()
 if ROOT not in TARGET.parents or TARGET.suffix != ".zip":
     raise SystemExit("Use a new ZIP file under the project directory.")
 if TARGET.exists():

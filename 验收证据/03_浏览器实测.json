@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19T02:29:51.152Z",
+  "date": "2026-12-19T03:05:47.869Z",
   "mode": "无头浏览器，虚构数据，独立 8134 演示服务，不启用真实音频或桌面",
   "checks": [
     {
@@ -72,7 +72,7 @@
       "label": "Tab/Enter 完成查班、培训、计时、Esc 取消与再次确认，暂停刷新及重复下岗",
       "status": "通过",
       "details": {
-        "trainedAt": 1797647393848,
+        "trainedAt": 1797649550605,
         "afterPauseVersion": 8,
         "pauseElapsed": "00:00:01",
         "pausedReload": "00:00:01",
@@ -81,27 +81,27 @@
           "events": [
             {
               "kind": "start",
-              "at": 1797647393880
+              "at": 1797649550649
             },
             {
               "kind": "pause",
-              "at": 1797647395517
+              "at": 1797649552284
             },
             {
               "kind": "resume",
-              "at": 1797647397015
+              "at": 1797649553746
             },
             {
               "kind": "finish",
-              "at": 1797647398391
+              "at": 1797649555110
             }
           ],
           "rateFen": 2400,
-          "fen": 2,
-          "seconds": 3
+          "fen": 1,
+          "seconds": 2
         },
-        "independentSeconds": 3,
-        "independentFen": 2,
+        "independentSeconds": 2,
+        "independentFen": 1,
         "retryStatuses": [
           422,
           409

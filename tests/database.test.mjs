@@ -5,6 +5,7 @@ import {mkdtempSync,existsSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {openDatabase} from '../core/database.mjs'
+import {logActions} from '../core/log-actions.mjs'
 import {create,transaction} from '../core/store.mjs'
 import seed from '../data/cafe34.json' with {type:'json'}
 
@@ -117,4 +118,75 @@ test('日志写入失败时业务数据和内存状态一起回滚',t=>{
     submit(db,'train',{employee:'E04',confirm:true})
     assert.equal(db.state.version,2)
   } finally {other.close()}
+})
+
+test('操作枚举只允许查询固定名称，客户端不能伪造服务启动',t=>{
+  const db=fixture(t).open({memory:true})
+  assert(Object.isFrozen(logActions))
+  for(const action of Object.keys(logActions))assert.doesNotThrow(()=>db.logs(filter('action='+action)))
+  for(const type of ['startup','unknown','constructor','toString','__proto__','用户原始文本',['train']])
+    assert(db.apply({type,employee:'E01',shift:'D5C',version:1}).error)
+  assert.equal(db.logs(filter('action=startup')).items.length,1)
+  const {items}=db.logs(filter('action=unknown'))
+  assert.equal(items.length,7)
+  assert(items.every(row=>row.outcome==='rejected'&&row.employee===null&&row.shift===null&&row.action==='未知操作'))
+  assert(!JSON.stringify(items).includes('用户原始文本'))
+  for(const s of ['action=','action=培训打卡','action=constructor','action=__proto__','action=train&action=train',
+    'from=','to=2024-2-29','to=2024-02-30','from=1900-02-29','to=2024-13-01','to=2026-04-31',
+    'from=0000-01-01','from=2024-01-01T00:00:00Z','from=2026-02-02&to=2026-02-01',
+    'to=2026-02-01&to=2026-02-01','from=2026-02-01&from=2026-02-02'])
+    assert.throws(()=>db.logs(filter(s)),RangeError,s)
+  assert.doesNotThrow(()=>db.logs(filter('from=2000-02-29&to=2000-02-29')))
+})
+
+test('日期按北京时间完整自然日筛选，含闰日及毫秒边界，可只给一端',t=>{
+  let at=Date.parse('2024-02-28T15:59:59.999Z')
+  t.mock.method(Date,'now',()=>at)
+  const db=fixture(t).open({memory:true}) // 2 月 28 日 23:59:59.999
+  at+=1
+  submit(db,'replan') // 2 月 29 日 00:00:00.000
+  at+=86399999
+  submit(db,'replan') // 2 月 29 日 23:59:59.999
+  at+=1
+  submit(db,'replan') // 3 月 1 日 00:00:00.000
+  const ids=query=>db.logs(filter(query)).items.map(row=>row.id)
+  assert.deepEqual(ids('from=2024-02-29&to=2024-02-29'),[3,2])
+  assert.deepEqual(ids('from=2024-02-29'),[4,3,2])
+  assert.deepEqual(ids('to=2024-02-29'),[3,2,1])
+  assert.deepEqual(ids('from=2024-02-28&to=2024-03-01'),[4,3,2,1])
+  assert.deepEqual(ids('from=2024-03-02'),[])
+})
+
+test('按日期、操作、员工及执行结果组合筛选，翻页保持记录编号倒序',t=>{
+  let at=Date.parse('2026-01-01T05:00:00Z')
+  t.mock.method(Date,'now',()=>at)
+  const db=fixture(t).open({memory:true})
+  const reject=employee=>assert(db.apply({type:'train',employee,version:1}).error)
+  reject('E04') // 区间外
+  at+=86400000
+  reject('E04') // #3
+  reject('E05')
+  assert(db.apply({type:'start',employee:'E04',version:1}).error)
+  at-=3600000 // 时钟回拨，仍按编号返回
+  reject('E04') // #6
+  submit(db,'train',{employee:'E04',confirm:true})
+  const query='from=2026-01-02&to=2026-01-02&action=train&employee=E04&outcome=rejected&limit=1'
+  const first=db.logs(filter(query))
+  assert.deepEqual(first.items.map(row=>row.id),[6])
+  assert.equal(first.nextBefore,6)
+  reject('E04')
+  const rest=db.logs(filter(query+'&before='+first.nextBefore))
+  assert.deepEqual(rest.items.map(row=>row.id),[3])
+  assert.equal(rest.nextBefore,null)
+})
+
+test('旧连接不能覆盖数据库中较新的快照或误记一次成功',t=>{
+  const f=fixture(t),first=f.open(),second=f.open()
+  submit(first,'train',{employee:'E04',confirm:true})
+  assert.throws(()=>submit(second,'replan'),/快照/)
+  assert.equal(second.state.version,1)
+  assert.equal(first.logs(filter('action=replan')).items.length,0)
+  f.close(first)
+  f.close(second)
+  assert.equal(f.open().state.data.employees.find(p=>p.id==='E04').trained,true)
 })

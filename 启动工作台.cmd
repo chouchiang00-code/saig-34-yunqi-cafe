@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul
-title SAIG 34 - Voice 3.2.0
+title SAIG 34 - Voice 3.3.0
 pushd "%~dp0"
 if errorlevel 1 goto bad
 if not exist "server.mjs" goto bad

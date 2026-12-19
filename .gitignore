@@ -8,6 +8,8 @@ __pycache__/
 *.db
 *.db-*
 *.log
+云栖咖啡_操作日志_*.csv
+yunqi-logs*.csv
 .env
 .env.*
 Thumbs.db

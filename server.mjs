@@ -3,9 +3,13 @@ import {readFileSync,existsSync} from 'node:fs'
 import {join,dirname,extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {spawn} from 'node:child_process'
+import {pipeline} from 'node:stream/promises'
 import {makeSpeechWorker} from './core/recognition.mjs'
 import {present} from './core/store.mjs'
 import {openDatabase} from './core/database.mjs'
+import {logCsv} from './core/log-csv.mjs'
+import metadata from './package.json' with {type:'json'}
+const productVersion=metadata.version
 
 const root=dirname(fileURLToPath(import.meta.url)), argv=process.argv.slice(2)
 const requested=Number(argv.includes('--port')?argv[argv.indexOf('--port')+1]:process.env.PORT||9036)
@@ -16,7 +20,7 @@ const ephemeral=argv.includes('--memory')
 const seed=JSON.parse(readFileSync(join(root,'data','cafe34.json'),'utf8'))
 const assets=new Map(['/index.html','/site.css','/app.mjs','/theme.mjs','/logs.mjs','/staff.mjs','/scheduler.mjs','/voice.mjs','/ui.mjs','/pcm.mjs','/mark.svg','/illustration.svg','/guide.html'].map(x=>[x,join(root,'web',x)]))
 assets.set('/',join(root,'web','index.html'))
-for (const n of ['clock','schedule']) assets.set('/core/'+n+'.mjs',join(root,'core',n+'.mjs'))
+for (const n of ['clock','schedule','log-actions']) assets.set('/core/'+n+'.mjs',join(root,'core',n+'.mjs'))
 const mime={'.mjs':'text/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml'}
 let database,port=requested,voiceBusy=false
 const engine=makeSpeechWorker(root)
@@ -64,12 +68,20 @@ const server=createServer(async(req,res)=>{
     const {pathname:path,searchParams}=new URL(req.url,'http://'+host)
     if(req.method==='GET') {
       if(path==='/api/state') return send(200,present(database.state))
-      if(path==='/api/version') return send(200,{version:database.state.version,now:Date.now()})
-      if(path==='/api/logs') {
+      if(path==='/api/version') return send(200,{version:database.state.version,now:Date.now(),productVersion})
+      if(path==='/api/logs'||path==='/api/logs.csv') {
         const site=req.headers['sec-fetch-site']
         if(site&&site!=='same-origin'&&site!=='none')return send(403,{error:'请从本机页面操作。'})
-        try {return send(200,database.logs(searchParams))}
-        catch(err) {return err instanceof RangeError?send(400,{error:err.message}):send(503,{error:'暂时无法读取操作日志。'})}
+        try {
+          if(path==='/api/logs')return send(200,database.logs(searchParams))
+          const csv=logCsv(database,searchParams)
+          res.writeHead(200,{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="yunqi-logs.csv"'})
+          await pipeline(csv,res)
+          return
+        } catch(err) {
+          if(res.headersSent||res.destroyed)return res.destroy()
+          return err instanceof RangeError?send(400,{error:err.message}):send(503,{error:'暂时无法读取操作日志。'})
+        }
       }
       if(path==='/api/capabilities') {
         capability??=probeSpeech()
@@ -130,7 +142,7 @@ server.on('listening',()=>{
     server.close();process.exitCode=1;return
   }
   const url='http://127.0.0.1:'+port+'/'
-  console.log('云栖咖啡 · 3.2.0  '+url+'  '+(ephemeral?'临时测试':'本机演示')+'  Ctrl+C 退出')
+  console.log('云栖咖啡 · '+productVersion+'  '+url+'  '+(ephemeral?'临时测试':'本机演示')+'  Ctrl+C 退出')
   if(argv.includes('--open') && process.platform==='win32') {
     const dest=url+'#staff'
     const dirs=[process.env.ProgramFiles,process.env['ProgramFiles(x86)'],process.env.LOCALAPPDATA].filter(Boolean)

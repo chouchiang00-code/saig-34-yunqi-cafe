@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19T02:29:50.792Z",
+  "date": "2026-12-19T03:05:47.463Z",
   "scope": "浏览器样式计算的可见文本及其纯色背景。抽查不覆盖图形、页面控件内部文字、系统焦点指示和运行中全部状态。",
   "results": [
     {
@@ -89,9 +89,9 @@
     {
       "theme": "light",
       "name": "操作日志",
-      "visibleTextNodes": 16,
+      "visibleTextNodes": 23,
       "lowest": {
-        "name": "按北京时间倒序显示。复位演示数据会保留日志。",
+        "name": "按北京时间显示，含起止当天。复位后保留日志。",
         "fg": [
           81,
           103,
@@ -320,7 +320,7 @@
     {
       "theme": "dark",
       "name": "操作日志",
-      "visibleTextNodes": 26,
+      "visibleTextNodes": 33,
       "lowest": {
         "name": "成功",
         "fg": [

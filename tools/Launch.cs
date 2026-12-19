@@ -13,11 +13,12 @@ using System.Windows.Forms;
 using System.Text.RegularExpressions;
 
 [assembly: System.Reflection.AssemblyTitle("云栖咖啡 · 语音反馈版")]
-[assembly: System.Reflection.AssemblyVersion("3.2.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("3.2.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("3.2.0")]
+[assembly: System.Reflection.AssemblyVersion("3.3.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.3.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion(Project.Release)]
 
 sealed class Project{
+ public const string Release="3.3.0";
  public string folder, name, label, ident, id, main, url, pin;
  public int port;
  public Process owned;
@@ -29,7 +30,7 @@ sealed class Project{
   voice=code=="34" && File.Exists(Path.Combine(at,"web","index.html")) && File.ReadAllText(Path.Combine(at,"web","index.html")).Contains("mic-toggle");
   if(code=="32"){port=8032;name="巴公房子";label="中英文住客助手";ident="Hotel Banov Townscape Wuhan";}
   if(code=="33"){port=8033;name="Mark印";label="楚韵时间胶囊";ident="楚韵时间胶囊";}
-  if(code=="34"){port=voice?9036:8034;name="云栖咖啡";label=voice?"语音反馈版 3.2.0":"远程上岗与排班";ident="云栖咖啡";}
+  if(code=="34"){port=voice?9036:8034;name="云栖咖啡";label=voice?"语音反馈版 "+Release:"远程上岗与排班";ident="云栖咖啡";}
  }
  public static List<Project> Find(string root){
   string[] ids={"32","33","34"};
@@ -93,7 +94,13 @@ sealed class Project{
   try{
    var html=Get(Base(n),131072);
    if(html==null||!Encoding.UTF8.GetString(html).Contains(ident))return false;
-   if(voice&&!Encoding.UTF8.GetString(html).Contains("voice-feedback"))return false;
+   if(voice){
+    if(!Encoding.UTF8.GetString(html).Contains("voice-feedback"))return false;
+    // An old process can serve newer files after an in-place update.
+    var status=Get(Base(n)+"api/version",4096);
+    if(status==null||!Regex.IsMatch(Encoding.UTF8.GetString(status),
+      "\"productVersion\"\\s*:\\s*\""+Regex.Escape(Release)+"\""))return false;
+   }
    var b=Get(Base(n)+main,1024*1024);
    return b!=null&&File.ReadAllBytes(Path.Combine(folder,"web",main)).SequenceEqual(b);
   }catch{return false;}
@@ -113,7 +120,10 @@ sealed class Project{
    if(!File.Exists(Path.Combine(folder,"web",main)))throw new Exception("请完整解压整个文件夹后再试。");
    if(Running && url!=null && Match(new Uri(url).Port))return "本窗口服务已就绪";
    if(Running)throw new Exception("已启动的服务尚未响应，稍后请重试。");
-   foreach(int n in new[]{port,port+1000,port+1100,port+1200}){
+   var candidates=voice&&port==9036
+    ? new[]{9036,10036,10136,10236}
+    : new[]{port,port+1000,port+1100,port+1200};
+   foreach(int n in candidates){
     if(Available(n)){if(slot==0)slot=n;continue;}
     if(Match(n)){url=Base(n);return "已连接正在运行的服务";}
    }
@@ -125,7 +135,16 @@ sealed class Project{
    options.WorkingDirectory=folder;options.UseShellExecute=false;options.CreateNoWindow=true;options.WindowStyle=ProcessWindowStyle.Hidden;
    options.RedirectStandardOutput=true;options.StandardOutputEncoding=Encoding.UTF8;options.RedirectStandardError=true;options.StandardErrorEncoding=Encoding.UTF8;
    var proc=new Process{StartInfo=options};
+   // If the preferred port is claimed during startup, Node may use a fallback.
+   int listeningPort=voice?0:slot;
    proc.OutputDataReceived+=delegate(object sender,DataReceivedEventArgs e){
+    if(voice&&e.Data!=null){
+     var address=Regex.Match(e.Data,@"http://127\.0\.0\.1:(\d{4,5})/");
+     int actual;
+     if(address.Success&&Int32.TryParse(address.Groups[1].Value,out actual)&&candidates.Contains(actual))
+      Interlocked.Exchange(ref listeningPort,actual);
+     return;
+    }
     if(id!="32"||e.Data==null||testing)return;
     var match=Regex.Match(e.Data,@"Desk PIN\s+([0-9A-Za-z-]+)");
     if(match.Success)pin=match.Groups[1].Value;
@@ -136,7 +155,11 @@ sealed class Project{
    for(int i=0;i<72;i++){
     Thread.Sleep(110);
     if(proc.HasExited)break;
-    if(!Available(slot)&&Match(slot)){url=Base(slot);return slot==port?"已在本窗口启动":"原端口被占用，已切换端口";}
+    int actual=Volatile.Read(ref listeningPort);
+    if(actual!=0&&Match(actual)){
+     url=Base(actual);
+     return actual==port?"已在本窗口启动":"原端口被占用，已切换端口";
+    }
    }
    Stop();
    if(Match(slot)){url=Base(slot);return "已连接正在运行的服务";}
@@ -170,11 +193,11 @@ sealed class Hub:Form{
   AutoScaleMode=AutoScaleMode.Dpi;AutoScaleDimensions=new SizeF(96F,96F);Font=F(10,false);BackColor=Off;FormBorderStyle=FormBorderStyle.FixedSingle;
   MaximizeBox=false;ClientSize=new Size(674,154+ps.Count*146);
   TextAt(this,ps.Count>1?"本机启动台":ps[0].name+"  ·  "+ps[0].label,22,13,625,41,17,true,Ink);
-  TextAt(this,"重复打开会连接已有服务。请保留本窗口，演示中可将它最小化。",24,54,628,26,10,false,Mute);
+  TextAt(this,"重复打开会连接同版服务。请保留本窗口，演示中可将它最小化。",24,54,628,26,10,false,Mute);
   for(int i=0;i<ps.Count;i++)AddRow(ps[i],i);
   int y=91+ps.Count*146;
   TextAt(this,"页面没有出现时，可点「换浏览器」或把上方地址复制到浏览器。",24,y,630,28,9.8f,false,Mute);
-  TextAt(this,"本机使用  ·  关闭前会提示本次启动的项目  ·  版本 3.2.0",24,y+27,630,23,9,false,Mute);
+  TextAt(this,"本机使用  ·  关闭前会提示本次启动的项目  ·  版本 "+Project.Release,24,y+27,630,23,9,false,Mute);
   FormClosing+=delegate(object sender,FormClosingEventArgs e){
    if(working>0&&e.CloseReason==CloseReason.UserClosing){e.Cancel=true;MessageBox.Show("正在连接，请稍后再关闭。","启动中");return;}
    var started=projects.Where(p=>p.Running).ToArray();
@@ -204,7 +227,17 @@ sealed class Hub:Form{
    finally{start.Enabled=true;working--;}
   };
   copy.Click+=delegate{try{Clipboard.SetText(p.Link);state.Text="已复制，粘贴到浏览器地址栏后按回车。";}catch{address.SelectAll();address.Focus();state.Text="请按 Ctrl+C 复制选中的网址。";}};
-  second.Click+=delegate{try{state.Text="已请求 "+Project.Open(p.Link,true)+" 打开，请查看新窗口。";}catch{state.Text="请复制左侧网址到浏览器地址栏。";}};
+  second.Click+=async delegate{
+   second.Enabled=false;
+   try{
+    var link=p.Link;
+    if(!await Task.Run(()=>p.Match(new Uri(link).Port))){
+     state.Text="未找到同版服务，请点「再次打开」重新连接。";return;
+    }
+    state.Text="已请求 "+Project.Open(link,true)+" 打开，请查看新窗口。";
+   }catch{state.Text="请复制左侧网址到浏览器地址栏。";}
+   finally{second.Enabled=true;}
+  };
   extra.Click+=delegate{
    try{
     if(p.id=="32"){
