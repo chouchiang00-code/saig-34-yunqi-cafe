@@ -14,7 +14,7 @@ if TARGET.exists():
     raise SystemExit("The archive already exists. Choose a new versioned filename.")
 files = [
     ROOT / name for name in (
-        '00 双击打开.exe', '先看这里.txt', '依赖清单.md', 'README.md', '五分钟演示.md', '验收记录.md', '现场复核单.md', '启动工作台.cmd',
+        '00 双击打开.exe', '先看这里.txt', '依赖清单.md', 'README.md', '五分钟演示.md', '验收记录.md', '现场复核单.md', '启动工作台.cmd', '启动数据库版.cmd',
         'package.json', 'server.mjs', 'output/pdf/34_一页说明.pdf',
     )
 ]
@@ -24,15 +24,7 @@ rules = {
     "core": {".mjs"},
     "web": {".mjs", ".css", ".html", ".svg"},
     "tests": {".mjs", ".ps1"},
-    "验收证据": {".txt", ".json", ".csv", ".md"},
 }
-files.extend(
-    ROOT / "截图" / name for name in (
-        '01_编辑可用时段.png', '02_全员校验与缺岗.png', '03_培训打卡记录.png',
-        '04_大字与语音入口.png', '05_工时结算核对.png',
-        '06_深色周班表.png', '07_操作日志.png',
-    )
-)
 for directory, suffixes in rules.items():
     for item in sorted((ROOT / directory).iterdir()):
         if item.is_file() and item.suffix in suffixes and not item.name.startswith("."):
@@ -40,7 +32,7 @@ for directory, suffixes in rules.items():
 speech_files=("model.int8.onnx","tokens.txt","onnxruntime.dll","onnxruntime_providers_shared.dll","sherpa-onnx-c-api.dll","sherpa-onnx.node","LICENSE-Apache-2.0.txt","LICENSE-Sherpa-ONNX.txt","LICENSE-ONNX-Runtime.txt","NOTICE-ONNX-Runtime.txt")
 files.extend(ROOT / "speech" / name for name in speech_files)
 assert hashlib.sha256((ROOT/"speech/model.int8.onnx").read_bytes()).hexdigest()=="3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec"
-assert len([p for p in files if p.suffix=='.png']) == 7, "Expected seven application screenshots."
+assert not any(p.suffix in ('.png','.csv','.sqlite','.db','.log') for p in files)
 assert not any(p.is_symlink() or ROOT not in p.resolve().parents for p in files)
 assert json.loads((ROOT/'data/cafe34.json').read_text(encoding='utf8'))['synthetic'] is True
 for file in files:

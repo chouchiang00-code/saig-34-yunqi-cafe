@@ -1,14 +1,14 @@
 import {createRequire} from 'node:module'
 import {existsSync} from 'node:fs'
 import {join} from 'node:path'
-import os from 'node:os'
+
 const require=createRequire(import.meta.url)
 let playwright
-for(const p of ['playwright','playwright-core',process.env.PLAYWRIGHT_DIR,join(os.homedir(),'.cache','codex-runtimes','codex-primary-runtime','dependencies','node','node_modules','playwright')].filter(Boolean)) {
+for(const p of ['playwright','playwright-core',process.env.PLAYWRIGHT_DIR].filter(Boolean)) {
   try {playwright=require(p);break}catch{}
 }
 if(!playwright) throw Error('Browser tests require Playwright. Set PLAYWRIGHT_DIR to your package directory.')
-const exe=[process.env.BROWSER_PATH,playwright.chromium.executablePath(),'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(x=>x&&existsSync(x))
+const exe=[process.env.BROWSER_PATH,playwright.chromium.executablePath(),join(process.env.ProgramFiles || '', 'Google/Chrome/Application/chrome.exe'),join(process.env['ProgramFiles(x86)'] || '', 'Microsoft/Edge/Application/msedge.exe')].find(x=>x&&existsSync(x))
 export const openBrowser=(extra={})=>playwright.chromium.launch({headless:true,executablePath:exe,...extra})
 export const base=process.env.CAFE_URL||'http://127.0.0.1:8134'
 export const delay=ms=>new Promise(r=>setTimeout(r,ms))

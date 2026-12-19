@@ -14,3 +14,18 @@ yunqi-logs*.csv
 .env.*
 Thumbs.db
 .DS_Store
+
+# SQLite state, private inputs and local configuration
+*.db3
+*.wal
+*.journal
+*.jsonl
+*.pem
+*.key
+*.pfx
+*.p12
+*.dpapi
+!.env.example
+.local/
+.runtime/
+.venv/

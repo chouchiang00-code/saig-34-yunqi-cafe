@@ -1,5 +1,5 @@
 import {resolve,join} from 'node:path'
-import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {openBrowser,openPage,delay} from './browser.mjs'
@@ -20,8 +20,9 @@ function passed(title,details){
 }
 let stop,browser
 try{
-  assert.equal(readdirSync(join(cwd,'截图')).filter(n=>n.endsWith('.png')).length,7)
-  passed('源代码、种子、说明与七张截图通过包内校验',log.verification)
+  for(const folder of ['截图','验收证据'])assert.equal(existsSync(join(cwd,folder)),false)
+  assert.ok(existsSync(join(cwd,'启动数据库版.cmd')))
+  passed('源代码、虚构班表、说明和启动入口通过包内校验',log.verification)
   stop=await launchServer({cwd,persist:true})
   browser=await openBrowser({args:['--mute-audio','--use-fake-device-for-media-stream']})
   log.browser=browser.version()
